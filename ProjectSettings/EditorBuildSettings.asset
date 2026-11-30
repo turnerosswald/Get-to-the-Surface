@@ -6,6 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/TitleScreen.unity
+    guid: 39633e95cafa6ad4180f301abebf885c
+  - enabled: 1
+    path: Assets/Scenes/FullClimb.unity
+    guid: dccdba1227655e24f825cc3248ef4f6b
+  - enabled: 1
+    path: Assets/Scenes/RocketEscape.unity
+    guid: dba60d6763a9c014fbd538d4b58f8148
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1

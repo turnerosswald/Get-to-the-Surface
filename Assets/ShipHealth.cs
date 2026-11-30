@@ -19,6 +19,10 @@ public class ShipHealth : MonoBehaviour
     float lastHitTime = -999f;
     bool dead;
 
+    // read by RocketEnding (Full Climb finale)
+    public bool IsDead => dead;
+    public float Health01 => Mathf.Clamp01(health / maxHealth);
+
     ShipShake shake;                       // NEW (1): goes with the other fields, above Start()
 
     void Start()
