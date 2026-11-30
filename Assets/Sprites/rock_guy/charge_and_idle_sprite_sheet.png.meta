@@ -198,12 +198,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 101
-        width: 20
-        height: 13
+        x: 0
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -220,12 +220,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_1
       rect:
         serializedVersion: 2
-        x: 6
-        y: 114
-        width: 20
-        height: 14
+        x: 32
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -242,12 +242,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_2
       rect:
         serializedVersion: 2
-        x: 33
-        y: 100
-        width: 22
-        height: 14
+        x: 64
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -264,12 +264,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_3
       rect:
         serializedVersion: 2
-        x: 38
-        y: 113
-        width: 20
-        height: 15
+        x: 96
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -286,12 +286,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_4
       rect:
         serializedVersion: 2
-        x: 54
-        y: 106
-        width: 8
-        height: 8
+        x: 128
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -308,12 +308,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_5
       rect:
         serializedVersion: 2
-        x: 70
-        y: 112
-        width: 20
-        height: 15
+        x: 0
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -330,12 +330,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_6
       rect:
         serializedVersion: 2
-        x: 103
-        y: 111
-        width: 20
-        height: 15
+        x: 32
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_7
       rect:
         serializedVersion: 2
-        x: 129
-        y: 95
-        width: 28
-        height: 30
+        x: 64
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -374,12 +374,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_8
       rect:
         serializedVersion: 2
-        x: 1
-        y: 100
-        width: 7
-        height: 8
+        x: 96
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -396,12 +396,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_9
       rect:
         serializedVersion: 2
-        x: 22
-        y: 105
-        width: 8
-        height: 8
+        x: 128
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -418,12 +418,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_10
       rect:
         serializedVersion: 2
-        x: 66
-        y: 95
-        width: 26
-        height: 17
+        x: 0
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -440,12 +440,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_11
       rect:
         serializedVersion: 2
-        x: 86
-        y: 105
-        width: 8
-        height: 8
+        x: 32
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -462,12 +462,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_12
       rect:
         serializedVersion: 2
-        x: 97
-        y: 95
-        width: 28
-        height: 18
+        x: 64
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -484,12 +484,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_13
       rect:
         serializedVersion: 2
-        x: 7
-        y: 95
-        width: 9
-        height: 7
+        x: 96
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -506,12 +506,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_14
       rect:
         serializedVersion: 2
-        x: 19
-        y: 95
-        width: 9
-        height: 8
+        x: 128
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -528,12 +528,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_15
       rect:
         serializedVersion: 2
-        x: 39
-        y: 95
-        width: 9
-        height: 7
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -550,12 +550,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_16
       rect:
         serializedVersion: 2
-        x: 51
-        y: 95
-        width: 9
-        height: 8
+        x: 32
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -572,12 +572,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_17
       rect:
         serializedVersion: 2
-        x: 1
-        y: 63
-        width: 28
-        height: 30
+        x: 64
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -594,12 +594,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_18
       rect:
         serializedVersion: 2
-        x: 32
-        y: 63
-        width: 29
-        height: 29
+        x: 96
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -616,12 +616,12 @@ TextureImporter:
       name: charge_and_idle_sprite_sheet_19
       rect:
         serializedVersion: 2
-        x: 65
-        y: 63
-        width: 27
-        height: 28
+        x: 128
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -634,275 +634,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_20
-      rect:
-        serializedVersion: 2
-        x: 96
-        y: 63
-        width: 28
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 83f624badce5e73d0800000000000000
-      internalID: -3207021647206650056
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_21
-      rect:
-        serializedVersion: 2
-        x: 129
-        y: 63
-        width: 27
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 01517b53d9b9ba950800000000000000
-      internalID: 6461429189906470160
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_22
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 31
-        width: 27
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c8d648a5a957d9410800000000000000
-      internalID: 1485472757906173324
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_23
-      rect:
-        serializedVersion: 2
-        x: 33
-        y: 31
-        width: 27
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 83a8d7b1ed763cb30800000000000000
-      internalID: 4306399872337939000
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_24
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 31
-        width: 28
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6abb6f5ffcff0ec60800000000000000
-      internalID: 7845551819529304998
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_25
-      rect:
-        serializedVersion: 2
-        x: 97
-        y: 31
-        width: 27
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4e3bd3de53244a020800000000000000
-      internalID: 2352077704775185380
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_26
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 31
-        width: 28
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2fd69e1c032602db0800000000000000
-      internalID: -4818743639735177742
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_27
-      rect:
-        serializedVersion: 2
-        x: 2
-        y: 0
-        width: 26
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 277d2e43df003c530800000000000000
-      internalID: 3873941191982765938
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_28
-      rect:
-        serializedVersion: 2
-        x: 33
-        y: 0
-        width: 27
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a70942983a15d1450800000000000000
-      internalID: 6061090436332949626
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_29
-      rect:
-        serializedVersion: 2
-        x: 65
-        y: 0
-        width: 27
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e8babb1cab069b550800000000000000
-      internalID: 6177074719145831310
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_30
-      rect:
-        serializedVersion: 2
-        x: 97
-        y: 0
-        width: 27
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2c696005552b55790800000000000000
-      internalID: -7541925921477454142
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: charge_and_idle_sprite_sheet_31
-      rect:
-        serializedVersion: 2
-        x: 129
-        y: 0
-        width: 27
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3af91483d131dad70800000000000000
-      internalID: 9055915441930739619
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 674214f17534ad0429aa977a4b3c6885
     internalID: 0
     vertices: []
     indices: 
@@ -910,7 +646,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       charge_and_idle_sprite_sheet_0: 5512099200495357714
       charge_and_idle_sprite_sheet_1: -2725789403416192477
@@ -925,19 +663,7 @@ TextureImporter:
       charge_and_idle_sprite_sheet_18: 39578342130444924
       charge_and_idle_sprite_sheet_19: -8073338871225253339
       charge_and_idle_sprite_sheet_2: 3615711502096690347
-      charge_and_idle_sprite_sheet_20: -3207021647206650056
-      charge_and_idle_sprite_sheet_21: 6461429189906470160
-      charge_and_idle_sprite_sheet_22: 1485472757906173324
-      charge_and_idle_sprite_sheet_23: 4306399872337939000
-      charge_and_idle_sprite_sheet_24: 7845551819529304998
-      charge_and_idle_sprite_sheet_25: 2352077704775185380
-      charge_and_idle_sprite_sheet_26: -4818743639735177742
-      charge_and_idle_sprite_sheet_27: 3873941191982765938
-      charge_and_idle_sprite_sheet_28: 6061090436332949626
-      charge_and_idle_sprite_sheet_29: 6177074719145831310
       charge_and_idle_sprite_sheet_3: -3973517927240828115
-      charge_and_idle_sprite_sheet_30: -7541925921477454142
-      charge_and_idle_sprite_sheet_31: 9055915441930739619
       charge_and_idle_sprite_sheet_4: -6652440690306682356
       charge_and_idle_sprite_sheet_5: 3248334983994028520
       charge_and_idle_sprite_sheet_6: -1217504848918896724

@@ -43,6 +43,14 @@ public class Movement : MonoBehaviour
     [SerializeField, Min(0.1f)] private float recallSpeed = 35f;
     [SerializeField, Min(0.01f)] private float reattachDistance = 0.06f;
 
+    [Header("Animated full-body visual (optional)")]
+    [Tooltip("The SpriteRenderer on the new AnimatedVisual child, NOT the original body/limbs.")]
+    [SerializeField] private SpriteRenderer animatedVisual;
+    [Tooltip("Animator on that same AnimatedVisual child.")]
+    [SerializeField] private Animator visualAnimator;
+    [Tooltip("Animator state name (not necessarily the animation asset filename).")]
+    [SerializeField] private string chargeStateName = "Base Layer.RockGuy_Charge";
+
     [Header("Diagnostics")]
     [SerializeField] private bool showDebugDirections = true;
 
@@ -99,6 +107,10 @@ public class Movement : MonoBehaviour
         }
 
         CacheCollidersAndBodySprites();
+
+        // Begin with the pre-rendered idle visual. The real limb GameObjects remain
+        // active, including their transforms and physics components; only sprites hide.
+        ShowAnimatedVisual(false);
     }
 
     private void Update()
@@ -180,6 +192,9 @@ public class Movement : MonoBehaviour
 
     private void ThrowSelectedGroup(Vector2 direction)
     {
+        // Turn on the real limb SpriteRenderers BEFORE ThrowLimb measures their
+        // visual centers. Hiding them would make GetLimbCenter use their pivots.
+        ShowSeparateParts();
         ThrowLimb(0, direction);
         ThrowLimb(1, direction);
         if (selectedGroup == ThrowGroup.AllFour)
@@ -282,9 +297,11 @@ public class Movement : MonoBehaviour
 
     private void UpdateReturningLimbs()
     {
+        bool hadReturningLimb = false;
         for (int i = 0; i < limbs.Length; i++)
         {
             if (states[i] != LimbState.Returning) continue;
+            hadReturningLimb = true;
             Transform parent = homeParents[i];
             Vector3 target = parent != null
                 ? parent.TransformPoint(homeLocalPositions[i])
@@ -302,6 +319,45 @@ public class Movement : MonoBehaviour
                 states[i] = LimbState.Attached;
             }
         }
+
+        // The launch already happened on Space. When the *last* limb reattaches,
+        // briefly show the assembled charge animation, then return to idle.
+        // Configure a Charge -> Idle exit-time transition in the Animator.
+        if (hadReturningLimb && AllLimbsAttached())
+            ShowAnimatedVisual(true);
+    }
+
+    private bool AllLimbsAttached()
+    {
+        foreach (LimbState state in states)
+            if (state != LimbState.Attached) return false;
+        return true;
+    }
+
+    private void ShowSeparateParts()
+    {
+        if (animatedVisual == null) return;
+
+        animatedVisual.enabled = false;
+        foreach (SpriteRenderer sr in bodySprites)
+            if (sr != null && sr != animatedVisual) sr.enabled = true;
+        foreach (SpriteRenderer sr in limbSprites)
+            if (sr != null) sr.enabled = true;
+    }
+
+    private void ShowAnimatedVisual(bool playCharge)
+    {
+        if (animatedVisual == null) return; // Old movement/visuals still work.
+
+        // Hide only the old sprite renderers, NEVER limb GameObjects or colliders.
+        foreach (SpriteRenderer sr in bodySprites)
+            if (sr != null && sr != animatedVisual) sr.enabled = false;
+        foreach (SpriteRenderer sr in limbSprites)
+            if (sr != null) sr.enabled = false;
+        animatedVisual.enabled = true;
+
+        if (playCharge && visualAnimator != null && !string.IsNullOrEmpty(chargeStateName))
+            visualAnimator.Play(chargeStateName, 0, 0f);
     }
 
     private Vector2 GetPlayerCenter()

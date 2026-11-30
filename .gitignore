@@ -12,5 +12,5 @@ UserSettings/
 *.sln
 *.user
 *.suo
-
+.plastic/
 *.slnx
