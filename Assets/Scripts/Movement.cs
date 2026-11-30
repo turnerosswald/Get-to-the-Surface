@@ -3,12 +3,25 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // GTTS controls:
+// CHARGE CONTROLS (default, 'chargeControls' ticked) - two steps, like the original:
+//   1 / 2       = choose what to throw: both arms (1) or all four limbs (2, stronger pull, but
+//                 without legs your round underside rolls - RockBody handles that).
+//   Hold Space  = charge (the rock glows up), aim with the mouse; release = throw the limbs.
+//                 A longer charge throws them faster and further.
+//   Then YOU choose:
+//   Space again = MAGNET: one velocity boost toward the limbs' CURRENT positions, then recall.
+//   R / right-click = RETRIEVE the limbs with no boost.
+//   (Limbs that drift out of magnet range or stay out too long come back on their own.)
+//   Right mouse while charging = cancel the charge.
+// CLASSIC CONTROLS ('chargeControls' unticked):
 // 1 = throw both arms
 // 2 = throw all four limbs
 // R = repeat selected throw after recall finishes
 // Mouse = aim
 // Space = ONE velocity boost toward the limbs' CURRENT positions, then recall
 // No walking or normal jumping.
+// (Full Climb adds ChargeJump.cs next to this for crouch/charge jumps. The events below are
+//  additive hooks used by MagnetFX / PlayerAnimator; they don't change how the throw works.)
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Movement : MonoBehaviour
@@ -43,13 +56,20 @@ public class Movement : MonoBehaviour
     [SerializeField, Min(0.1f)] private float recallSpeed = 35f;
     [SerializeField, Min(0.01f)] private float reattachDistance = 0.06f;
 
-    [Header("Animated full-body visual (optional)")]
-    [Tooltip("The SpriteRenderer on the new AnimatedVisual child, NOT the original body/limbs.")]
-    [SerializeField] private SpriteRenderer animatedVisual;
-    [Tooltip("Animator on that same AnimatedVisual child.")]
-    [SerializeField] private Animator visualAnimator;
-    [Tooltip("Animator state name (not necessarily the animation asset filename).")]
-    [SerializeField] private string chargeStateName = "Base Layer.RockGuy_Charge";
+    [Header("Charge controls (hold Space, aim, release)")]
+    [SerializeField] private bool chargeControls = true;
+    [SerializeField, Min(0.1f)] private float fullChargeTime = 0.8f;
+    [SerializeField, Min(0f)] private float minChargeThrowSpeed = 6f;
+    [SerializeField, Min(0f)] private float maxChargeThrowSpeed = 14f;
+    [Tooltip("How long the hands fly before the magnet pulls (short charge .. full charge).")]
+    [SerializeField, Min(0f)] private float minPullDelay = 0.1f;
+    [SerializeField, Min(0f)] private float maxPullDelay = 0.26f;
+    [Tooltip("Old v3/v4 behaviour: the magnet fires by itself after the pull delay. Off = the player decides when (original GTTS).")]
+    [SerializeField] private bool autoPull = false;
+    [Tooltip("Thrown limbs further than this from the body lose the magnet and come home (no boost).")]
+    [SerializeField, Min(1f)] private float magnetRange = 11f;
+    [Tooltip("Thrown limbs come home by themselves after this many seconds (no boost).")]
+    [SerializeField, Min(0.5f)] private float maxTimeOut = 4.5f;
 
     [Header("Diagnostics")]
     [SerializeField] private bool showDebugDirections = true;
@@ -73,7 +93,109 @@ public class Movement : MonoBehaviour
     private ThrowGroup selectedGroup = ThrowGroup.Arms;
     private bool throwQueued;
     private bool recallQueued;
+    private bool retrieveQueued;
     private Vector2 queuedThrowDirection;
+
+    // ---- hooks for FX / animation (Full Climb) ----
+    public event System.Action<int, Vector2> LimbThrown;      // limb index, world position
+    public event System.Action<int, Vector2> LimbRecalled;    // limb index, world position when Space was pressed
+    public event System.Action<int> LimbReattached;           // limb index
+    public event System.Action<Vector2> MagneticLaunched;     // velocity that was added
+    public int LimbCount => limbs.Length;
+    public Transform GetLimb(int i) => limbs[i];
+    public bool IsLimbAttached(int i) => states[i] == LimbState.Attached;
+    public bool IsLimbThrown(int i) => states[i] == LimbState.Thrown;
+    public bool AnyLimbOut
+    {
+        get
+        {
+            for (int i = 0; i < states.Length; i++)
+                if (states[i] != LimbState.Attached) return true;
+            return false;
+        }
+    }
+    public Vector2 PlayerCenter => GetPlayerCenter();
+
+    // ---- charge controls state (read by the animator, aim preview, sounds) ----
+    [System.NonSerialized] public bool allowLaunch = true;     // RockBody turns this off when out of air launches
+    [System.NonSerialized] public float chargeTimeScale = 1f;  // settings: >1 charges faster
+    public bool ChargeControls => chargeControls;
+    public bool IsCharging { get; private set; }
+    public float Charge01 { get; private set; }
+    // v8: the second ARM throw of a jump is instant - a tap of Space re-uses the charge of the first throw
+    [System.NonSerialized] public bool quickThrowReady;
+    public float LastCharge { get; private set; }
+    // v8: all four limbs is the skill throw - its charge swings up and down, release at the peak
+    [SerializeField, Min(0.1f)] private float fourLimbSwingTime = 0.55f;
+    public bool ChargeSwings => ThrowsAllFour;
+    public Vector2 AimDirection { get; private set; } = Vector2.up;
+    public event System.Action ChargeStarted;
+    public event System.Action<float> ChargeReleased;
+    public event System.Action LaunchDenied;
+    // numbers the trajectory preview needs
+    // eased so short taps are easy to control and the top end is still strong
+    public float ThrowSpeedFor(float charge01) => chargeControls ? Mathf.Lerp(minChargeThrowSpeed, maxChargeThrowSpeed, Mathf.Pow(charge01, 1.35f)) : throwSpeed;
+    public float PullDelayFor(float charge01) => Mathf.Lerp(minPullDelay, maxPullDelay, charge01);
+    public float MagneticStrengthPerUnit => magneticStrengthPerUnit;
+    public float MaxAddedVelocity => maxAddedVelocity;
+    public float MinimumPullDistance => minimumPullDistance;
+    public float LimbGravityScale => limbGravityScale * gravityMultiplier;
+    [System.NonSerialized] public float gravityMultiplier = 1f;    // depth gravity (set by RockBody)
+    public bool ThrowsAllFour => selectedGroup == ThrowGroup.AllFour;
+    public float FourLimbMultiplier => fourLimbMultiplier;
+    public event System.Action<bool> ThrowModeChanged;            // true = all four
+    public float ThrowSpawnDistance => throwSpawnDistance;
+    public float MagnetRange => magnetRange;
+    public bool LegsOut => states[2] != LimbState.Attached || states[3] != LimbState.Attached;
+    public bool AnyLimbThrown
+    {
+        get
+        {
+            for (int i = 0; i < states.Length; i++)
+                if (states[i] == LimbState.Thrown) return true;
+            return false;
+        }
+    }
+    public float TimeOut01 => thrownAt < 0f ? 0f : Mathf.Clamp01((Time.time - thrownAt) / maxTimeOut);
+    [System.NonSerialized] public bool limbsCling;               // settings: limbs stick to the first rock they touch
+    public event System.Action LimbsRetrieved;                    // recalled without a boost
+    private float thrownAt = -1f;
+    private readonly List<Collider2D> clingHits = new List<Collider2D>();
+
+    private float chargeStart;
+    private float throwSpeedOverride = -1f;
+    private float pendingPullDelay = -1f;
+    private float autoRecallAt = -1f;
+
+    public void CancelCharge()
+    {
+        IsCharging = false;
+        Charge01 = 0f;
+    }
+
+    // Snaps every limb straight back home (used when respawning at a checkpoint).
+    public void RecallAllInstant()
+    {
+        throwQueued = false;
+        recallQueued = false;
+        autoRecallAt = -1f;
+        pendingPullDelay = -1f;
+        thrownAt = -1f;
+        CancelCharge();
+        for (int i = 0; i < limbs.Length; i++)
+        {
+            if (limbs[i] == null || states[i] == LimbState.Attached) continue;
+            limbBodies[i].bodyType = RigidbodyType2D.Dynamic;
+            limbBodies[i].linearVelocity = Vector2.zero;
+            limbBodies[i].simulated = false;
+            limbs[i].SetParent(homeParents[i], false);
+            limbs[i].localPosition = homeLocalPositions[i];
+            limbs[i].localRotation = homeLocalRotations[i];
+            limbs[i].localScale = homeLocalScales[i];
+            states[i] = LimbState.Attached;
+            LimbReattached?.Invoke(i);
+        }
+    }
 
     private void Awake()
     {
@@ -107,16 +229,19 @@ public class Movement : MonoBehaviour
         }
 
         CacheCollidersAndBodySprites();
-
-        // Begin with the pre-rendered idle visual. The real limb GameObjects remain
-        // active, including their transforms and physics components; only sprites hide.
-        ShowAnimatedVisual(false);
     }
 
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null) return;
+        if (Time.timeScale == 0f) return;   // paused (settings menu open)
+
+        if (chargeControls)
+        {
+            UpdateChargeControls(keyboard);
+            return;
+        }
 
         if (keyboard.digit1Key.wasPressedThisFrame)
         {
@@ -138,18 +263,136 @@ public class Movement : MonoBehaviour
             recallQueued = true;
     }
 
+    private void UpdateChargeControls(Keyboard keyboard)
+    {
+        bool allHome = true;
+        for (int i = 0; i < states.Length; i++)
+            if (states[i] != LimbState.Attached) allHome = false;
+
+        if (keyboard.digit1Key.wasPressedThisFrame && selectedGroup != ThrowGroup.Arms)
+        {
+            selectedGroup = ThrowGroup.Arms;
+            ThrowModeChanged?.Invoke(false);
+        }
+        else if (keyboard.digit2Key.wasPressedThisFrame && selectedGroup != ThrowGroup.AllFour)
+        {
+            selectedGroup = ThrowGroup.AllFour;
+            ThrowModeChanged?.Invoke(true);
+        }
+
+        Mouse mouseNow = Mouse.current;
+        if (!IsCharging && AnyLimbThrown && !throwQueued)
+        {
+            // step two: the player decides when to fire the magnet, or to just take the limbs back
+            if (keyboard.spaceKey.wasPressedThisFrame) { recallQueued = true; autoRecallAt = -1f; return; }
+            if (keyboard.rKey.wasPressedThisFrame || (mouseNow != null && mouseNow.rightButton.wasPressedThisFrame))
+            {
+                retrieveQueued = true;
+                autoRecallAt = -1f;
+                return;
+            }
+        }
+
+        if (!IsCharging && keyboard.spaceKey.wasPressedThisFrame && quickThrowReady && allHome && !throwQueued && allowLaunch && !ThrowsAllFour)
+        {
+            // the second arm throw: no charging, same power as the first one, aimed at the mouse now
+            if (TryGetAimDirection(out Vector2 quickAim)) AimDirection = quickAim;
+            throwSpeedOverride = ThrowSpeedFor(LastCharge);
+            pendingPullDelay = PullDelayFor(LastCharge);
+            QueueThrow();
+            if (throwQueued) ChargeReleased?.Invoke(LastCharge);
+            return;
+        }
+
+        if (!IsCharging && keyboard.spaceKey.wasPressedThisFrame)
+        {
+            if (allHome && !throwQueued && autoRecallAt < 0f && allowLaunch)
+            {
+                IsCharging = true;
+                chargeStart = Time.time;
+                Charge01 = 0f;
+                ChargeStarted?.Invoke();
+            }
+            else if (!allowLaunch)
+            {
+                LaunchDenied?.Invoke();
+            }
+        }
+
+        if (!IsCharging) return;
+
+        if (ThrowsAllFour)
+        {
+            // swings 0 -> 1 -> 0 ... : let go right at the top for the full pull
+            float ph = (Time.time - chargeStart) * chargeTimeScale / fourLimbSwingTime;
+            Charge01 = Mathf.PingPong(ph, 1f);
+        }
+        else Charge01 = Mathf.Clamp01((Time.time - chargeStart) * chargeTimeScale / fullChargeTime);
+        if (TryGetAimDirection(out Vector2 aim)) AimDirection = aim;
+
+        Mouse mouse = Mouse.current;
+        if (mouse != null && mouse.rightButton.wasPressedThisFrame)
+        {
+            CancelCharge();
+            return;
+        }
+
+        if (!keyboard.spaceKey.isPressed)
+        {
+            float c = Charge01;
+            IsCharging = false;
+            LastCharge = c;
+            if (!allowLaunch) { Charge01 = 0f; LaunchDenied?.Invoke(); return; }
+            throwSpeedOverride = ThrowSpeedFor(c);
+            pendingPullDelay = PullDelayFor(c);
+            QueueThrow();
+            if (throwQueued) ChargeReleased?.Invoke(c);
+            Charge01 = 0f;
+        }
+    }
+
     private void FixedUpdate()
     {
         if (throwQueued)
         {
             ThrowSelectedGroup(queuedThrowDirection);
             throwQueued = false;
+            throwSpeedOverride = -1f;
+            thrownAt = Time.time;
+            if (chargeControls && autoPull && pendingPullDelay >= 0f)
+                autoRecallAt = Time.time + pendingPullDelay;
+            pendingPullDelay = -1f;
+        }
+
+        if (AnyLimbThrown)
+        {
+            UpdateThrownLimbs();
+            // out of magnet range, or out too long: the limbs come home without a boost
+            if (thrownAt >= 0f && Time.time - thrownAt > maxTimeOut) retrieveQueued = true;
+            Vector2 c = GetPlayerCenter();
+            for (int i = 0; i < limbs.Length; i++)
+                if (states[i] == LimbState.Thrown && (GetLimbCenter(i) - c).sqrMagnitude > magnetRange * magnetRange)
+                    retrieveQueued = true;
+        }
+
+        if (retrieveQueued && !recallQueued)
+        {
+            retrieveQueued = false;
+            RecallWithoutBoost();
+        }
+        retrieveQueued = false;
+
+        if (autoRecallAt >= 0f && Time.time >= autoRecallAt)
+        {
+            autoRecallAt = -1f;
+            recallQueued = true;
         }
 
         if (recallQueued)
         {
             MagneticLaunchAndRecall();
             recallQueued = false;
+            thrownAt = -1f;
         }
 
         UpdateReturningLimbs();
@@ -192,9 +435,7 @@ public class Movement : MonoBehaviour
 
     private void ThrowSelectedGroup(Vector2 direction)
     {
-        // Turn on the real limb SpriteRenderers BEFORE ThrowLimb measures their
-        // visual centers. Hiding them would make GetLimbCenter use their pivots.
-        ShowSeparateParts();
+        RefreshBodyColliders();   // RockBody adds a rolling collider at runtime
         ThrowLimb(0, direction);
         ThrowLimb(1, direction);
         if (selectedGroup == ThrowGroup.AllFour)
@@ -222,16 +463,19 @@ public class Movement : MonoBehaviour
         }
 
         Rigidbody2D rb = limbBodies[i];
+        rb.bodyType = RigidbodyType2D.Dynamic;
         rb.simulated = true;
         // Sync the Rigidbody2D to the newly chosen visual spawn position.
         // This avoids a stale physics position restoring the old socket offset.
         rb.position = limbs[i].position;
-        rb.gravityScale = limbGravityScale;
+        rb.gravityScale = limbGravityScale * gravityMultiplier;
         rb.angularVelocity = 0f;
-        rb.linearVelocity = direction * throwSpeed; // No inherited player drift.
+        float speed = throwSpeedOverride > 0f ? throwSpeedOverride : throwSpeed;
+        rb.linearVelocity = direction * speed; // No inherited player drift.
         states[i] = LimbState.Thrown;
 
         IgnoreLimbCollisions(i);
+        LimbThrown?.Invoke(i, GetLimbCenter(i));
     }
 
     private void MagneticLaunchAndRecall()
@@ -265,14 +509,14 @@ public class Movement : MonoBehaviour
 
         if (averageOffset.magnitude >= minimumPullDistance)
         {
+            // v6: the cap is for the arms; four limbs pull 1.5x harder ON TOP of it, so the legs always
+            // make a real difference (before, both hit the same cap and flew the same distance)
             float limbMultiplier = (count == 4) ? fourLimbMultiplier : 1f;
-            addedVelocity = Vector2.ClampMagnitude(
-                averageOffset * magneticStrengthPerUnit * limbMultiplier,
-                maxAddedVelocity
-            );
+            addedVelocity = Vector2.ClampMagnitude(averageOffset * magneticStrengthPerUnit, maxAddedVelocity) * limbMultiplier;
 
             // CRITICAL: add to current velocity, never replace it.
             body.linearVelocity = velocityBefore + addedVelocity;
+            MagneticLaunched?.Invoke(addedVelocity);
         }
 
         if (showDebugDirections)
@@ -288,6 +532,8 @@ public class Movement : MonoBehaviour
         {
             if (states[i] != LimbState.Thrown) continue;
             Rigidbody2D rb = limbBodies[i];
+            LimbRecalled?.Invoke(i, GetLimbCenter(i));
+            rb.bodyType = RigidbodyType2D.Dynamic;
             rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
             rb.simulated = false;
@@ -295,13 +541,78 @@ public class Movement : MonoBehaviour
         }
     }
 
+    // The velocity the magnet WOULD add if it fired right now (used by the pull preview).
+    public Vector2 PreviewPullVelocity()
+    {
+        Vector2 playerCenter = GetPlayerCenter();
+        Vector2 sum = Vector2.zero;
+        int count = 0;
+        for (int i = 0; i < limbs.Length; i++)
+        {
+            if (states[i] != LimbState.Thrown) continue;
+            sum += GetLimbCenter(i) - playerCenter;
+            count++;
+        }
+        if (count == 0) return Vector2.zero;
+        Vector2 avg = sum / count;
+        if (avg.magnitude < minimumPullDistance) return Vector2.zero;
+        float mult = count == 4 ? fourLimbMultiplier : 1f;
+        return Vector2.ClampMagnitude(avg * magneticStrengthPerUnit, maxAddedVelocity) * mult;
+    }
+
+    // Take the limbs back with no velocity change (R / right-click, magnet range, time-out).
+    public void RecallWithoutBoost()
+    {
+        bool any = false;
+        for (int i = 0; i < limbs.Length; i++)
+        {
+            if (states[i] != LimbState.Thrown) continue;
+            LimbRecalled?.Invoke(i, GetLimbCenter(i));
+            Rigidbody2D rb = limbBodies[i];
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            rb.simulated = false;
+            states[i] = LimbState.Returning;
+            any = true;
+        }
+        thrownAt = -1f;
+        autoRecallAt = -1f;
+        if (any) LimbsRetrieved?.Invoke();
+    }
+
+    // Thrown limbs are real little rocks: they land on ledges and slide down walls. With 'limbsCling'
+    // (Settings) they stick to the first rock they touch instead, like a magnet.
+    private void UpdateThrownLimbs()
+    {
+        for (int i = 0; i < limbs.Length; i++)
+        {
+            if (states[i] != LimbState.Thrown) continue;
+            Rigidbody2D rb = limbBodies[i];
+            rb.gravityScale = limbGravityScale * gravityMultiplier;
+            if (!limbsCling || rb.bodyType == RigidbodyType2D.Kinematic) continue;
+            clingHits.Clear();
+            ContactFilter2D f = new ContactFilter2D();
+            f.useTriggers = false;
+            f.SetLayerMask(Physics2D.AllLayers);
+            Physics2D.OverlapCircle(GetLimbCenter(i), 0.12f, f, clingHits);
+            foreach (Collider2D h in clingHits)
+            {
+                if (h == null || h.attachedRigidbody == body || IsLimbChild(h.transform)) continue;
+                if (h.usedByEffector && rb.linearVelocity.y > 0f) continue;   // passing up through a one-way ledge
+                rb.linearVelocity = Vector2.zero;
+                rb.angularVelocity = 0f;
+                rb.bodyType = RigidbodyType2D.Kinematic;
+                break;
+            }
+        }
+    }
+
     private void UpdateReturningLimbs()
     {
-        bool hadReturningLimb = false;
         for (int i = 0; i < limbs.Length; i++)
         {
             if (states[i] != LimbState.Returning) continue;
-            hadReturningLimb = true;
             Transform parent = homeParents[i];
             Vector3 target = parent != null
                 ? parent.TransformPoint(homeLocalPositions[i])
@@ -317,47 +628,9 @@ public class Movement : MonoBehaviour
                 limbs[i].localRotation = homeLocalRotations[i];
                 limbs[i].localScale = homeLocalScales[i];
                 states[i] = LimbState.Attached;
+                LimbReattached?.Invoke(i);
             }
         }
-
-        // The launch already happened on Space. When the *last* limb reattaches,
-        // briefly show the assembled charge animation, then return to idle.
-        // Configure a Charge -> Idle exit-time transition in the Animator.
-        if (hadReturningLimb && AllLimbsAttached())
-            ShowAnimatedVisual(true);
-    }
-
-    private bool AllLimbsAttached()
-    {
-        foreach (LimbState state in states)
-            if (state != LimbState.Attached) return false;
-        return true;
-    }
-
-    private void ShowSeparateParts()
-    {
-        if (animatedVisual == null) return;
-
-        animatedVisual.enabled = false;
-        foreach (SpriteRenderer sr in bodySprites)
-            if (sr != null && sr != animatedVisual) sr.enabled = true;
-        foreach (SpriteRenderer sr in limbSprites)
-            if (sr != null) sr.enabled = true;
-    }
-
-    private void ShowAnimatedVisual(bool playCharge)
-    {
-        if (animatedVisual == null) return; // Old movement/visuals still work.
-
-        // Hide only the old sprite renderers, NEVER limb GameObjects or colliders.
-        foreach (SpriteRenderer sr in bodySprites)
-            if (sr != null && sr != animatedVisual) sr.enabled = false;
-        foreach (SpriteRenderer sr in limbSprites)
-            if (sr != null) sr.enabled = false;
-        animatedVisual.enabled = true;
-
-        if (playCharge && visualAnimator != null && !string.IsNullOrEmpty(chargeStateName))
-            visualAnimator.Play(chargeStateName, 0, 0f);
     }
 
     private Vector2 GetPlayerCenter()
@@ -406,6 +679,14 @@ public class Movement : MonoBehaviour
 
         for (int i = 0; i < limbs.Length; i++)
             limbColliders[i] = limbs[i].GetComponentsInChildren<Collider2D>(true);
+    }
+
+    private void RefreshBodyColliders()
+    {
+        var colliders = new List<Collider2D>();
+        foreach (Collider2D col in GetComponentsInChildren<Collider2D>(true))
+            if (!IsLimbChild(col.transform)) colliders.Add(col);
+        bodyColliders = colliders.ToArray();
     }
 
     private void IgnoreLimbCollisions(int index)

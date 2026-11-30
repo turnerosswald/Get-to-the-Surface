@@ -1,0 +1,613 @@
+fileFormatVersion: 2
+guid: cbbbd330fe41c0e43a71d8c31520a7b5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7008075582662576018
+    second: Caustics_01_0
+  - first:
+      213: -6743866377382469626
+    second: Caustics_01_1
+  - first:
+      213: 8240136874715260889
+    second: Caustics_01_2
+  - first:
+      213: 5382854575661735745
+    second: Caustics_01_3
+  - first:
+      213: -1245321507302617133
+    second: Caustics_01_4
+  - first:
+      213: -8579746582361588909
+    second: Caustics_01_5
+  - first:
+      213: -1763524605804241238
+    second: Caustics_01_6
+  - first:
+      213: 5020215264338736942
+    second: Caustics_01_7
+  - first:
+      213: -8452323304949418938
+    second: Caustics_01_8
+  - first:
+      213: -5331152754248258866
+    second: Caustics_01_9
+  - first:
+      213: -3393976813527869929
+    second: Caustics_01_10
+  - first:
+      213: 2631384418845235884
+    second: Caustics_01_11
+  - first:
+      213: 7912546383618492559
+    second: Caustics_01_12
+  - first:
+      213: 192655807890424236
+    second: Caustics_01_13
+  - first:
+      213: -3069266634433863510
+    second: Caustics_01_14
+  - first:
+      213: 7124948426507865684
+    second: Caustics_01_15
+  - first:
+      213: 5060046201898560400
+    second: Caustics_01_16
+  - first:
+      213: 5883286765356178763
+    second: Caustics_01_17
+  - first:
+      213: 831446783139627983
+    second: Caustics_01_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Caustics_01_0
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 68
+        width: 62
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e68fe4053605ebe90800000000000000
+      internalID: -7008075582662576018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_1
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 80
+        width: 50
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600ea63a249f862a0800000000000000
+      internalID: -6743866377382469626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_2
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 74
+        width: 54
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d7200654d8da5270800000000000000
+      internalID: 8240136874715260889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_3
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 80
+        width: 50
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f57eb87bdb3ba40800000000000000
+      internalID: 5382854575661735745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_4
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 59
+        width: 64
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dfc216efaab7bee0800000000000000
+      internalID: -1245321507302617133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_5
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 68
+        width: 50
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b3777d0fd9ee880800000000000000
+      internalID: -8579746582361588909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_6
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 44
+        width: 52
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae906ee6b3b687e0800000000000000
+      internalID: -1763524605804241238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_7
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 50
+        width: 60
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2777e64f236ba540800000000000000
+      internalID: 5020215264338736942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_8
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 38
+        width: 52
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 644fbb98cb053ba80800000000000000
+      internalID: -8452323304949418938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_9
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 32
+        width: 50
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecaefafc0d0f306b0800000000000000
+      internalID: -5331152754248258866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_10
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 38
+        width: 52
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71652c5f11c26e0d0800000000000000
+      internalID: -3393976813527869929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_11
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 32
+        width: 48
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa94c0ff2e848420800000000000000
+      internalID: 2631384418845235884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_12
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 8
+        width: 45
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f88c16073030fcd60800000000000000
+      internalID: 7912546383618492559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 20
+        width: 53
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca18931cf637ca200800000000000000
+      internalID: 192655807890424236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_14
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 20
+        width: 52
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa06c95f146c765d0800000000000000
+      internalID: -3069266634433863510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_15
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 27
+        width: 52
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ecaf428d6e0e260800000000000000
+      internalID: 7124948426507865684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_16
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 2
+        width: 60
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b6a3b1635e83640800000000000000
+      internalID: 5060046201898560400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_17
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 10
+        width: 66
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ddfc06422a5a150800000000000000
+      internalID: 5883286765356178763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caustics_01_18
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 2
+        width: 46
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3cdaea174e98b00800000000000000
+      internalID: 831446783139627983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Caustics_01_0: -7008075582662576018
+      Caustics_01_1: -6743866377382469626
+      Caustics_01_10: -3393976813527869929
+      Caustics_01_11: 2631384418845235884
+      Caustics_01_12: 7912546383618492559
+      Caustics_01_13: 192655807890424236
+      Caustics_01_14: -3069266634433863510
+      Caustics_01_15: 7124948426507865684
+      Caustics_01_16: 5060046201898560400
+      Caustics_01_17: 5883286765356178763
+      Caustics_01_18: 831446783139627983
+      Caustics_01_2: 8240136874715260889
+      Caustics_01_3: 5382854575661735745
+      Caustics_01_4: -1245321507302617133
+      Caustics_01_5: -8579746582361588909
+      Caustics_01_6: -1763524605804241238
+      Caustics_01_7: 5020215264338736942
+      Caustics_01_8: -8452323304949418938
+      Caustics_01_9: -5331152754248258866
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
